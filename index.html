@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Magic Forest</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen">
+        <div class="pixel-border title-box">
+            <h1>The Magic Forest</h1>
+            <p class="subtitle">A Reading Adventure</p>
+            <div class="pixel-decoration">✦ ✦ ✦</div>
+        </div>
+        <div class="menu-container">
+            <button id="new-game-btn" class="pixel-btn">New Game</button>
+            <button id="continue-btn" class="pixel-btn" style="display: none;">Continue</button>
+        </div>
+        <div class="name-input-container pixel-border" id="name-container" style="display: none;">
+            <label for="player-name">What is your name?</label>
+            <input type="text" id="player-name" maxlength="10" placeholder="">
+            <button id="customize-btn" class="pixel-btn">Customize Character</button>
+        </div>
+        
+        <!-- Character Customization -->
+        <div class="customize-container pixel-border" id="customize-container" style="display: none;">
+            <h3>Customize Your Character</h3>
+            <div class="customize-layout">
+                <div class="customize-preview">
+                    <canvas id="preview-canvas" width="64" height="80"></canvas>
+                </div>
+                <div class="customize-options">
+                    <div class="customize-row">
+                        <span class="option-label">Skin:</span>
+                        <div class="color-options" id="skin-options"></div>
+                    </div>
+                    <div class="customize-row">
+                        <span class="option-label">Hair Color:</span>
+                        <div class="color-options" id="hair-options"></div>
+                    </div>
+                    <div class="customize-row">
+                        <span class="option-label">Hair Style:</span>
+                        <div class="style-options" id="hairstyle-options"></div>
+                    </div>
+                    <div class="customize-row">
+                        <span class="option-label">Shirt:</span>
+                        <div class="color-options" id="shirt-options"></div>
+                    </div>
+                    <div class="customize-row">
+                        <span class="option-label">Pants:</span>
+                        <div class="color-options" id="pants-options"></div>
+                    </div>
+                </div>
+            </div>
+            <button id="start-adventure-btn" class="pixel-btn">Begin Adventure</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen" style="display: none;">
+        <!-- Game Canvas Container -->
+        <div id="game-container">
+            <canvas id="game-canvas"></canvas>
+            
+            <!-- HUD Overlay -->
+            <div id="hud">
+                <div class="hud-left">
+                    <div class="hud-panel">
+                        <div class="player-portrait" id="hud-portrait"></div>
+                        <div class="player-info">
+                            <span id="player-name-display">Player</span>
+                            <div class="star-bar">
+                                <span class="star-icon">★</span>
+                                <span id="star-count">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hud-center">
+                    <div class="location-panel">
+                        <span id="current-area">The Clearing</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Dialogue Box -->
+        <div id="dialogue-box" class="pixel-border" style="display: none;">
+            <div class="dialogue-portrait" id="dialogue-portrait"></div>
+            <div class="dialogue-content">
+                <div id="dialogue-speaker"></div>
+                <div id="dialogue-text"></div>
+            </div>
+            <div id="dialogue-prompt">▼</div>
+        </div>
+
+        <!-- Challenge Box -->
+        <div id="challenge-box" class="pixel-border" style="display: none;">
+            <div class="challenge-header">
+                <div class="challenge-portrait" id="challenge-portrait"></div>
+                <div id="challenge-speaker"></div>
+            </div>
+            <div id="challenge-question"></div>
+            <div id="challenge-target"></div>
+            <div id="challenge-options"></div>
+        </div>
+
+        <!-- Feedback Box -->
+        <div id="feedback-box" class="pixel-border" style="display: none;">
+            <div id="feedback-icon"></div>
+            <div id="feedback-message"></div>
+            <div id="feedback-reward"></div>
+        </div>
+
+        <!-- Area Transition -->
+        <div id="area-transition" style="display: none;">
+            <div id="area-name"></div>
+        </div>
+
+        <!-- Interaction Indicator -->
+        <div id="interact-indicator" style="display: none;">
+            <span>SPACE</span>
+        </div>
+    </div>
+
+    <!-- Game Complete Screen -->
+    <div id="complete-screen" class="screen" style="display: none;">
+        <div class="complete-box pixel-border">
+            <div class="trophy-display">★</div>
+            <h1>Congratulations!</h1>
+            <h2 id="winner-name"></h2>
+            <p>You helped all the forest friends!</p>
+            <div class="stats-box">
+                <p>Stars Earned: <span id="final-stars">0</span> ★</p>
+            </div>
+            <div class="certificate pixel-border">
+                <p class="cert-title">✦ Certificate of Reading ✦</p>
+                <p class="cert-name" id="certificate-name"></p>
+                <p class="cert-text">Master Reader of The Magic Forest</p>
+            </div>
+            <button id="play-again-btn" class="pixel-btn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
